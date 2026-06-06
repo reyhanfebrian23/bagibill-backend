@@ -39,6 +39,13 @@ export class User {
   avatar: string;
 
   @Column({
+    name: 'whatsapp_number',
+    unique: true,
+    length: 20,
+  })
+  whatsappNumber: string;
+
+  @Column({
     name: 'is_active',
     default: true,
   })

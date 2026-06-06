@@ -1,26 +1,107 @@
-import { Injectable } from '@nestjs/common';
-import { CreateAuthDto } from './dto/create-auth.dto';
-import { UpdateAuthDto } from './dto/update-auth.dto';
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
+
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
+import { JwtService } from '@nestjs/jwt';
+
+import * as bcrypt from 'bcrypt';
+
+import { User } from '../users/entities/user.entity';
+import { LoginDto } from './dto/login.dto';
+import { RegisterDto } from './dto/register.dto';
+
+import { JwtPayload } from './interfaces/jwt-payload.interface';
 
 @Injectable()
 export class AuthService {
-  create(createAuthDto: CreateAuthDto) {
-    return 'This action adds a new auth';
+  constructor(
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+
+    private readonly jwtService: JwtService,
+  ) {}
+
+  async login(payload: LoginDto) {
+    const user = await this.userRepository.findOne({
+      where: {
+        email: payload.email,
+      },
+    });
+
+    if (!user) {
+      throw new UnauthorizedException('Email atau password salah');
+    }
+
+    const isMatch = await bcrypt.compare(payload.password, user.password);
+
+    if (!isMatch) {
+      throw new UnauthorizedException('Email atau password salah');
+    }
+
+    const jwtPayload: JwtPayload = {
+      sub: user.id,
+      uuid: user.uuid,
+      email: user.email,
+    };
+
+    const accessToken = await this.jwtService.signAsync(jwtPayload);
+
+    return {
+      access_token: accessToken,
+      user: {
+        uuid: user.uuid,
+        name: user.name,
+        email: user.email,
+        avatar: user.avatar,
+      },
+    };
   }
 
-  findAll() {
-    return `This action returns all auth`;
-  }
+  async register(payload: RegisterDto) {
+    const emailExists = await this.userRepository.findOne({
+      where: {
+        email: payload.email,
+      },
+    });
 
-  findOne(id: number) {
-    return `This action returns a #${id} auth`;
-  }
+    if (emailExists) {
+      throw new ConflictException('Email sudah terdaftar');
+    }
 
-  update(id: number, updateAuthDto: UpdateAuthDto) {
-    return `This action updates a #${id} auth`;
-  }
+    const whatsappExists = await this.userRepository.findOne({
+      where: {
+        whatsappNumber: payload.whatsappNumber,
+      },
+    });
 
-  remove(id: number) {
-    return `This action removes a #${id} auth`;
+    if (whatsappExists) {
+      throw new ConflictException('Nomor WhatsApp sudah terdaftar');
+    }
+
+    const hashedPassword = await bcrypt.hash(payload.password, 10);
+
+    const user = this.userRepository.create({
+      name: payload.name,
+      email: payload.email,
+      whatsappNumber: payload.whatsappNumber,
+      password: hashedPassword,
+    });
+
+    await this.userRepository.save(user);
+
+    return {
+      message: 'Akun berhasil didaftarkan',
+      user: {
+        uuid: user.uuid,
+        name: user.name,
+        email: user.email,
+        whatsappNumber: user.whatsappNumber,
+      },
+    };
   }
 }
