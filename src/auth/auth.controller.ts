@@ -11,7 +11,6 @@ export class AuthController {
 
   @Post('login')
   login(@Body() payload: LoginDto) {
-    console.log(payload);
     return this.authService.login(payload);
   }
 
