@@ -56,27 +56,31 @@ export class TransactionUser {
 
   @Column({
     name: 'paid_at',
+    type: 'timestamp',
     nullable: true,
   })
-  paidAt: Date;
+  paidAt: Date | null;
 
   @Column({
     name: 'approved_at',
+    type: 'timestamp',
     nullable: true,
   })
-  approvedAt: Date;
+  approvedAt: Date | null;
 
   @Column({
     name: 'approved_by',
+    type: 'int',
     nullable: true,
   })
-  approvedBy: number;
+  approvedBy: number | null;
 
   @Column({
     name: 'rejection_reason',
+    type: 'varchar',
     nullable: true,
   })
-  rejectionReason: string;
+  rejectionReason: string | null;
 
   @CreateDateColumn({
     name: 'created_at',

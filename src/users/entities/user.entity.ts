@@ -19,9 +19,7 @@ export class User {
   })
   uuid: string;
 
-  @Column({
-    length: 255,
-  })
+  @Column({ length: 255 })
   name: string;
 
   @Column({
@@ -33,10 +31,8 @@ export class User {
   @Column()
   password: string;
 
-  @Column({
-    nullable: true,
-  })
-  avatar: string;
+  @Column({ type: 'varchar', nullable: true })
+  avatar: string | null;
 
   @Column({
     name: 'whatsapp_number',
@@ -51,18 +47,12 @@ export class User {
   })
   isActive: boolean;
 
-  @CreateDateColumn({
-    name: 'created_at',
-  })
+  @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
 
-  @UpdateDateColumn({
-    name: 'updated_at',
-  })
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 
-  @DeleteDateColumn({
-    name: 'deleted_at',
-  })
+  @DeleteDateColumn({ name: 'deleted_at' })
   deletedAt: Date;
 }
