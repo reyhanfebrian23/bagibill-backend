@@ -6,14 +6,12 @@ import { PlacesModule } from './places/places.module';
 import { UsersModule } from './users/users.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { WhatsappModule } from './whatsapp/whatsapp.module';
+import { OcrModule } from './ocr/ocr.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
-    AuthModule,
-    PlacesModule,
-    UsersModule,
-    TransactionsModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
@@ -27,6 +25,12 @@ import { ConfigModule } from '@nestjs/config';
       autoLoadEntities: true,
       synchronize: false,
     }),
+    AuthModule,
+    PlacesModule,
+    UsersModule,
+    TransactionsModule,
+    WhatsappModule,
+    OcrModule,
   ],
   controllers: [AppController],
   providers: [AppService],
