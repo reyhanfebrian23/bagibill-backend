@@ -32,9 +32,8 @@ export class Kasbon {
 
   @Column({
     name: 'place_id',
-    nullable: true,
   })
-  placeId: number | null;
+  placeId: number;
 
   @Column({
     name: 'created_by',
@@ -69,12 +68,6 @@ export class Kasbon {
     default: false,
   })
   isArchived: boolean;
-
-  @Column({
-    name: 'receipt_url',
-    nullable: true,
-  })
-  receiptUrl: string | null;
 
   @Column({
     nullable: true,
