@@ -42,6 +42,7 @@ export class User {
     name: 'whatsapp_number',
     unique: true,
     length: 20,
+    default: '',
   })
   whatsappNumber: string;
 
