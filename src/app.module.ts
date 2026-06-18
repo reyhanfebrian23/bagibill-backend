@@ -1,6 +1,4 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { PlacesModule } from './places/places.module';
 import { UsersModule } from './users/users.module';
@@ -32,7 +30,7 @@ import { ConfigModule } from '@nestjs/config';
     WhatsappModule,
     OcrModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}

@@ -49,7 +49,7 @@ export class TransactionsService {
       (sum, item) => sum + item.price * item.quantity,
       0,
     );
-    const tax = dto.taxPercentage ?? 0;
+    const tax = dto.tax_percentage ?? 0;
     const totalAmount = totalBeforeTax + totalBeforeTax * (tax / 100);
 
     const transaction = this.transactionRepository.create({
@@ -58,7 +58,7 @@ export class TransactionsService {
       createdBy: userId,
       taxPercentage: tax,
       totalAmount,
-      receiptUrl: dto.receiptUrl ?? null,
+      receiptUrl: dto.receipt_url ?? null,
       notes: dto.notes ?? null,
     });
 
@@ -261,10 +261,10 @@ export class TransactionsService {
     }
 
     const foundUsers = await this.userRepository.findBy({
-      id: In(dto.userIds),
+      id: In(dto.user_ids),
     });
 
-    if (foundUsers.length !== dto.userIds.length) {
+    if (foundUsers.length !== dto.user_ids.length) {
       throw new BadRequestException('Beberapa user tidak ditemukan');
     }
 
@@ -273,7 +273,7 @@ export class TransactionsService {
     });
     const existingUserIds = existing.map((e) => e.userId);
 
-    const newUserIds = dto.userIds.filter(
+    const newUserIds = dto.user_ids.filter(
       (id) => !existingUserIds.includes(id),
     );
 
@@ -318,9 +318,9 @@ export class TransactionsService {
     const txUserMap = new Map(txUsers.map((u) => [u.userId, u]));
 
     for (const a of dto.assignments) {
-      if (!txUserMap.has(a.userId)) {
+      if (!txUserMap.has(a.user_id)) {
         throw new BadRequestException(
-          `User ${a.userId} bukan peserta transaksi ini`,
+          `User ${a.user_id} bukan peserta transaksi ini`,
         );
       }
     }
@@ -334,10 +334,10 @@ export class TransactionsService {
     }
 
     const itemsToCreate = dto.assignments.map((a) => {
-      const txUser = txUserMap.get(a.userId)!;
+      const txUser = txUserMap.get(a.user_id)!;
       return this.transactionUserItemRepository.create({
         transactionUserId: txUser.id,
-        transactionItemId: a.transactionItemId,
+        transactionItemId: a.transaction_item_id,
         amount: a.amount,
       });
     });
