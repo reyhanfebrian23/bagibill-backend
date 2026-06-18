@@ -19,7 +19,7 @@ export class AuthService {
 
   async login(payload: LoginDto) {
     const user = await this.userRepository.findOne({
-      where: { whatsappNumber: payload.whatsappNumber },
+      where: { whatsappNumber: payload.whatsapp_number },
     });
 
     if (!user) {
@@ -61,7 +61,7 @@ export class AuthService {
     }
 
     const whatsappExists = await this.userRepository.findOne({
-      where: { whatsappNumber: payload.whatsappNumber },
+      where: { whatsappNumber: payload.whatsapp_number },
     });
 
     if (whatsappExists) {
@@ -73,7 +73,7 @@ export class AuthService {
     const user = this.userRepository.create({
       name: payload.name,
       email: payload.email,
-      whatsappNumber: payload.whatsappNumber,
+      whatsappNumber: payload.whatsapp_number,
       password: hashedPassword,
     });
 
